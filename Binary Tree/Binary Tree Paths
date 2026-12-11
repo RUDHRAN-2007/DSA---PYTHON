@@ -1,0 +1,31 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution:
+    def binaryTreePaths(self, root: TreeNode | None) -> list[str]:
+        if root is None :
+            return []
+        result = []
+        current_result = []
+        def tree(node,current_result):
+            if node is None:
+                return result
+
+            current_result.append(str(node.val))
+
+            if node.left:
+                tree(node.left,current_result.copy())
+            
+            if node.right:
+                tree(node.right,current_result.copy())
+               
+            if node.left is None and node.right is None :
+                joined = ("->".join(current_result))
+                result.append(joined)
+
+
+        tree(root,current_result.copy())
+        return result
